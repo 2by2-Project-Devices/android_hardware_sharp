@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="refresh_rate_entries">
+        <item>自動（60～120 Hz）</item>
+        <item>120 Hz に固定</item>
+        <item>60 Hz に固定</item>
+    </string-array>
+
+    <string-array name="veilview_pattern_entries">
+        <item>模様 1（モザイク）</item>
+        <item>模様 2（ストライプ）</item>
+        <item>模様 3（パッチワーク）</item>
+        <item>模様 4（グリッド）</item>
+        <item>選択した画像</item>
+    </string-array>
+
+    <string-array name="veilview_strength_entries">
+        <item>弱</item>
+        <item>標準</item>
+        <item>強</item>
+    </string-array>
+</resources>

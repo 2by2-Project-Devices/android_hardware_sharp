@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AQUOS の機能</string>
+    <string name="aquos_settings_title">AQUOS の機能</string>
+    <string name="aquos_settings_summary">リフレッシュレート、ベールビュー、タッチ操作</string>
+
+    <string name="category_display_title">ディスプレイ</string>
+    <string name="category_touch_title">タッチと操作</string>
+
+    <string name="refresh_rate_title">IGZO のリフレッシュレート</string>
+    <string name="veilview_title">ベールビュー</string>
+    <string name="veilview_summary">周囲からの覗き見を防ぎます</string>
+    <string name="veilview_pattern_title">ベールビューの模様</string>
+    <string name="veilview_strength_title">ベールビューの濃さ</string>
+    <string name="veilview_custom_pick_title">模様にする画像を選択</string>
+    <string name="veilview_custom_pick_summary_empty">ギャラリーやファイルから画像を選びます</string>
+    <string name="veilview_custom_pick_summary_set">現在の画像: %1$s（タップして変更）</string>
+    <string name="veilview_custom_saved">模様を適用しました: %1$s</string>
+    <string name="veilview_custom_failed">選択した画像を読み込めませんでした</string>
+
+    <string name="touch_high_report_title">120 Hz タッチサンプリング</string>
+    <string name="touch_high_report_summary">タッチの反応が速くなりますが、電池の消費が少し増えます</string>
+    <string name="glove_mode_title">手袋モード</string>
+    <string name="glove_mode_summary">手袋をしたまま操作できるようにタッチの感度を上げます</string>
+    <string name="double_tap_wake_title">ダブルタップで画面を点灯</string>
+    <string name="double_tap_wake_summary">消灯中の画面をダブルタップすると点灯します</string>
+    <string name="home_gesture_title">ホームキーのジェスチャー</string>
+    <string name="home_gesture_summary">タップ: 戻る · 長押し: ホーム · 左右にスワイプ: 最近使ったアプリ</string>
+    <string name="home_gesture_haptic_title">ホームキーのジェスチャーの振動</string>
+    <string name="home_gesture_haptic_summary">ホームキーのジェスチャーで振動します</string>
+    <string name="home_touch_wake_title">ホームキーに触れて画面を点灯</string>
+    <string name="home_touch_wake_summary">消灯中に指紋センサーのホームキーに触れると、すぐに画面を点灯します</string>
+
+    <string name="qs_refresh_rate_label">リフレッシュレート</string>
+    <string name="qs_veilview_label">ベールビュー</string>
+    <string name="state_on">ON</string>
+    <string name="state_off">OFF</string>
+</resources>
