@@ -83,6 +83,8 @@ object FingerprintNavHal {
         }
     }
 
+    fun isAvailable(): Boolean = getBinder() != null
+
     private fun transactSetNavigation(binder: IHwBinder, enabled: Boolean): Boolean {
         val req = HwParcel()
         val rep = HwParcel()

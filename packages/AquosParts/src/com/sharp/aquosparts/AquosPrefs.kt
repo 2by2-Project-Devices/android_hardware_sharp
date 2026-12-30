@@ -190,10 +190,14 @@ object AquosPrefs {
     }
 
     fun applyAllOnBoot(context: Context) {
-        AquosNative.setTouchHighReport(isTouchHighReport(context))
-        AquosNative.setGloveMode(isGloveMode(context))
-        AquosNative.setDoubleTapWake(isDoubleTapWake(context))
-        AquosNative.setHomeTouchWake(isHomeTouchWakeEnabled(context))
+        if (AquosFeatures.hasTouchControl()) {
+            AquosNative.setTouchHighReport(isTouchHighReport(context))
+            AquosNative.setGloveMode(isGloveMode(context))
+            AquosNative.setDoubleTapWake(isDoubleTapWake(context))
+        }
+        if (AquosFeatures.hasHomeTouchWake()) {
+            AquosNative.setHomeTouchWake(isHomeTouchWakeEnabled(context))
+        }
         FingerprintNavHal.applyAsync(isHomeGestureEnabled(context), maxRetries = 10)
         if (isVeilViewEnabled(context)) {
             VeilViewService.sync(context)

@@ -164,6 +164,27 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
         }
 
         updateVeilControlsState(AquosPrefs.isVeilViewEnabled(ctx))
+        hideMissingFeatures()
+    }
+
+    private fun hideMissingFeatures() {
+        val touch = AquosFeatures.hasTouchControl()
+        val homeGesture = AquosFeatures.hasHomeGesture()
+        val homeTouchWake = AquosFeatures.hasHomeTouchWake()
+        val veilView = AquosFeatures.hasVeilView()
+
+        touchHighReportPref?.isVisible = touch
+        gloveModePref?.isVisible = touch
+        doubleTapPref?.isVisible = touch
+        homeGesturePref?.isVisible = homeGesture
+        homeGestureHapticPref?.isVisible = homeGesture
+        homeTouchWakePref?.isVisible = homeTouchWake
+        touchHighReportPref?.parent?.isVisible = touch || homeGesture || homeTouchWake
+
+        veilEnabledPref?.isVisible = veilView
+        veilPatternPref?.isVisible = veilView
+        veilCustomPickPref?.isVisible = veilView
+        veilStrengthPref?.isVisible = veilView
     }
 
     override fun onResume() {
@@ -178,14 +199,16 @@ class AquosSettingsFragment : PreferenceFragmentCompat() {
         homeGestureHapticPref?.isChecked = AquosPrefs.isHomeGestureHapticEnabled(ctx)
         homeGestureHapticPref?.isEnabled = homeGest
         homeTouchWakePref?.isChecked = AquosPrefs.isHomeTouchWakeEnabled(ctx)
-        FingerprintNavHal.ensureSyncedAsync(homeGest)
+        if (homeGesturePref?.isVisible == true) {
+            FingerprintNavHal.ensureSyncedAsync(homeGest)
+        }
         val veilOn = AquosPrefs.isVeilViewEnabled(ctx)
         veilEnabledPref?.isChecked = veilOn
         veilPatternPref?.value = AquosPrefs.getVeilViewPattern(ctx).toString()
         veilStrengthPref?.value = AquosPrefs.getVeilViewStrength(ctx).toString()
         updateCustomPickSummary()
         updateVeilControlsState(veilOn)
-        if (!veilOn) {
+        if (!veilOn && veilEnabledPref?.isVisible == true) {
             val saved = AquosPrefs.getSavedNormalColorMode(ctx)
             Thread { DisplayColorHal.ensureNormalMode(saved) }.start()
         }

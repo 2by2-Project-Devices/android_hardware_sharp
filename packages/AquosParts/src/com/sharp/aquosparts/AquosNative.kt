@@ -6,6 +6,7 @@ import java.io.File
 
 object AquosNative {
     private const val TAG = "AquosNative"
+    const val HOME_TOUCH_WAKE_PATH = "/sys/devices/platform/soc/soc:fpc1020/touch_wake_enable"
     private var loaded = false
 
     init {
@@ -38,7 +39,7 @@ object AquosNative {
         if (loaded) nativeSetDoubleTapWake(if (enable) 1 else 0) else false
 
     fun setHomeTouchWake(enable: Boolean): Boolean = try {
-        File("/sys/devices/platform/soc/soc:fpc1020/touch_wake_enable")
+        File(HOME_TOUCH_WAKE_PATH)
             .writeText(if (enable) "1" else "0")
         true
     } catch (t: Throwable) {

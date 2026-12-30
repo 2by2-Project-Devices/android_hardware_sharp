@@ -50,6 +50,8 @@ object DisplayColorHal {
         }
     }
 
+    fun isAvailable(): Boolean = getBinder() != null
+
     private fun initSession(binder: IHwBinder): Long {
         val req = HwParcel()
         val rep = HwParcel()

@@ -14,6 +14,9 @@ class BootCompletedReceiver : BroadcastReceiver() {
             Log.i(TAG, "Applying saved AQUOS hardware settings on $action")
             AquosPrefs.applyAllOnBoot(context)
         }
+        if (action == Intent.ACTION_BOOT_COMPLETED) {
+            AquosFeatures.updateTiles(context)
+        }
     }
 
     companion object {
